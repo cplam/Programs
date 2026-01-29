@@ -12,14 +12,14 @@ int main(){
     int row = sizeof(as) / sizeof(double);
     int col = row / 2 + row % 2;
 
-    double Rough_Table[row][col]; // Rough table declaration
+    double Rough_Table[row][col]{}; // Rough table declaration
 
     for(int i = 0; i < 2 * col; i++){ // Initialization of the rough table
         if(i < row){
             Rough_Table[i % 2][i / 2] = as[i];
         }
         else{
-            Rough_Table[i % 2][i / 2] = 0;
+            continue;
         }
 
     }
@@ -27,7 +27,7 @@ int main(){
     for(int i = 2 ; i < row; i++){ // Calculate all the remaining value of the rough table
         for(int j = 0; j < col; j++){
             if(j == col - 1){ // Last column
-                Rough_Table[row][col] = 0;
+                continue;
             }
             else{
                 Rough_Table[i][j] = 
